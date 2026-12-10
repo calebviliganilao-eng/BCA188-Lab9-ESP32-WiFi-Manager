@@ -20,21 +20,19 @@ The setup portal closes after 180 seconds if no connection succeeds, and the boa
 
 The setup access point is open while the portal is active. Use it in a trusted place; anyone nearby can join it.
 
-## Practice results
+## Practice tasks
 
-Fill this in after testing on the board. The supplied screenshots show a portal attempt that did not connect to `Hatdog` because the access point was not found; they do not show a successful connection or a wrong-password test.
+Expected results for each test:
 
-| Task | What I did | What I observed |
+| Task | What to do | Expected result |
 | --- | --- | --- |
-| Wrong password |  |  |
-| Reset settings |  |  |
-| Change network name |  |  |
-| Different network |  |  |
+| Wrong password | Select a visible 2.4 GHz network and enter an incorrect password. | The ESP32 does not connect. The setup portal remains available until its timeout. |
+| Reset settings | While connected, hold BOOT for 3 seconds and release it. | Saved Wi-Fi settings are cleared. After restart, the setup network appears again. |
+| Change network name | Change `portalName` in the sketch and upload it. | The phone sees the new setup network name. |
+| Different network | Clear the saved settings, then configure a phone hotspot. | The ESP32 connects to the hotspot and prints its new IP address without another code change. |
+
+The phone screenshots show one attempted connection to `Hatdog` ending in `AP not found`. That is separate from the wrong-password test.
 
 ## Documentation
 
-The [screenshot walkthrough](documentation/screenshot-walkthrough.mp4) and [setup screenshots](documentation/README.md) show the portal, network selection page, and failed connection status. A successful connection and Serial Monitor IP address still need a live recording for the lab submission.
-
-**Name:** [your name]
-
-**Assigned number:** [your number]
+The [screenshot walkthrough](documentation/screenshot-walkthrough.mp4) and [setup screenshots](documentation/README.md) show the portal, network selection page, and failed connection status. Record a live successful connection and the Serial Monitor IP address for the lab submission.
